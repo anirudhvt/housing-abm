@@ -1,15 +1,15 @@
 # housing-abm
 
 An agent-based model of the Atlanta, Georgia housing market to model the effects of policies intended at restricting institutional investors. Constructed in Python with Mesa. Agents include renters, first-time buyers, repeat buyers, small landlords, and institutional investors trading homes and rentals over time. The policies modeled include: 
-- a waiting period before investors can bid on new listings
-- a soft and a hard cap on investor ownership
-- a purchase tax
-- a vacancy tax
-- a progressive portfolio tax
+- waiting period before investors can bid on new listings
+- soft and a hard cap on investor ownership
+- purchase tax
+- vacancy tax
+- progressive portfolio tax
 
 Each policy is compared against a baseline across many random seeds, on homeownership rate, rental vacancy, price appreciation, and first-time buyers' share of purchases.
 
-Structure follows Baptista et al. (2016), Bank of England Staff Working Paper 619. Inputs are calibrated with public Atlanta data: ACS, HMDA mortgage records, Zillow home value and rent indices, Case-Shiller, Fannie Mae loan performance data, and the Survey of Consumer Finances.
+Structure from Baptista et al. (2016), Bank of England Staff Working Paper 619. Calibrated with Atlanta data from: ACS, HMDA mortgage records, Zillow home value and rent indices, Case-Shiller, Fannie Mae loan data, and  Survey of Consumer Finances.
 
 The paper is in `paper/`.
 
