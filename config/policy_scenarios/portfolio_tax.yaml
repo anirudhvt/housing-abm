@@ -1,11 +1,4 @@
-# Progressive annual tax on portfolio size.
-#
-# The previous brackets ran 10 / 50 / 100 / 350 units against a realised
-# institutional portfolio distribution of roughly 0-13 units, so essentially
-# every holding fell in the 0% bracket: the scenario nominally tested a
-# progressive tax but actually tested no tax at all, which is the whole reason
-# it produced "the smallest effect, not statistically distinguishable from
-# zero". Brackets now span the distribution the model actually produces.
+# Progressive annual tax on portfolio size; brackets span the model's 0-13 unit portfolios.
 - type: portfolio_tax
   brackets:
     - {min_units: 0, max_units: 3,     rate: 0.0}

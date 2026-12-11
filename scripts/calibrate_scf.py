@@ -1,6 +1,5 @@
 """Calibrate age, income-by-age, EQ 1 wealth-by-income and small-landlord
 propensity from the SCF Summary Extract (implicate 1 only).
-See docs/methodology.md Section 11.
 
 Usage:
     python scripts/calibrate_scf.py path/to/SCFP2022.csv
@@ -42,14 +41,14 @@ def main():
     df = df[df["Y1"] % 10 == 1].copy()  # implicate 1 only
     print(f"{len(df)} households (implicate 1), weighted N = {df['WGT'].sum():,.0f}\n")
 
-    # --- 1. Age distribution ---------------------------------------------
+    # 1. Age distribution
     print("=== Age distribution (weighted) ===")
     df["age_bin"] = pd.cut(df["AGE"], AGE_BINS, right=False)
     age_dist = df.groupby("age_bin", observed=True)["WGT"].sum()
     age_dist = age_dist / age_dist.sum()
     print(age_dist.to_string())
 
-    # --- 2. Income given age -----------------------------------------------
+    # 2. Income given age
     print("\n=== Income given age (weighted mean/median, $) ===")
     for b, group in df.groupby("age_bin", observed=True):
         if group["WGT"].sum() == 0:
@@ -58,7 +57,7 @@ def main():
         med_inc = weighted_quantile(group["INCOME"].to_numpy(), group["WGT"].to_numpy(), 0.5)
         print(f"  {b}: mean=${mean_inc:,.0f}  median=${med_inc:,.0f}  n={len(group)}")
 
-    # --- 3. Wealth given income (EQ1: ln(bank_balance) = alpha + beta*ln(income)) ---
+    # 3. Wealth given income (EQ1: ln(bank_balance) = alpha + beta*ln(income))
     # FIN (liquid financial assets) stands in for bank_balance
     print("\n=== EQ1 fit: ln(FIN) ~ alpha + beta*ln(INCOME) ===")
     print("(SCF has no first-time-vs-repeat-buyer flag, same limitation as HMDA --")
@@ -83,7 +82,7 @@ def main():
             f"epsilon_std={resid_std:.4f}  R2={r2:.4f}"
         )
 
-    # --- 4. Investor propensity by income percentile -----------------------
+    # 4. Investor propensity by income percentile
     # HORESRE==1 (owns other residential real estate); households only, so
     # this covers small landlords, not institutional investors
     print("\n=== Investor (small-landlord) propensity by income decile ===")

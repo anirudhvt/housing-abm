@@ -2,6 +2,7 @@
 compute EQ 4 trailing appreciation for each. URLs are unverified; check they
 still resolve before a fresh pull."""
 import argparse
+import os
 import pandas as pd
 
 ZHVI_URL = (
@@ -35,6 +36,7 @@ def compute_trailing_appreciation(hpi: pd.Series, alpha: float) -> pd.DataFrame:
  
  
 def pull_and_write(url: str, alpha: float, start: str, out_name: str):
+    os.makedirs(os.path.dirname(out_name), exist_ok=True)
     hpi = pull_series(url)
     df = compute_trailing_appreciation(hpi, alpha)
     df = df[df.index >= start]
@@ -64,10 +66,10 @@ def main():
     args = ap.parse_args()
 
     print("=== ZHVI (home values) ===")
-    pull_and_write(ZHVI_URL, args.alpha, args.start, "atlanta_zillow_zhvi.csv")
+    pull_and_write(ZHVI_URL, args.alpha, args.start, "data/raw/atlanta_zillow_zhvi.csv")
 
     print("\n=== ZORI (rents) ===")
-    pull_and_write(ZORI_URL, args.alpha, args.start, "atlanta_zillow_zori.csv")
+    pull_and_write(ZORI_URL, args.alpha, args.start, "data/raw/atlanta_zillow_zori.csv")
 
 
 if __name__ == "__main__":

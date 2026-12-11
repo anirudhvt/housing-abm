@@ -52,9 +52,7 @@ def run_paired_seed(seed, n_households, spinup, months, policy_paths, config_pat
     )
 
 
-# ---------------------------------------------------------------------------
 # inference
-# ---------------------------------------------------------------------------
 
 
 def paired_summary(baseline_values, policy_values, n_boot=20_000, rng=None):

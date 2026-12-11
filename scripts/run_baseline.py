@@ -17,7 +17,7 @@ df.index.name = "Month"
 
 fig, axes = plt.subplots(4, 2, figsize=(14, 16), sharex=True)
 fig.suptitle(
-    f"Baseline run — n={N_HOUSEHOLDS} households, seed={SEED}, {N_MONTHS} months",
+    f"Baseline run: n={N_HOUSEHOLDS} households, seed={SEED}, {N_MONTHS} months",
     fontsize=14,
 )
 

@@ -1,37 +1,4 @@
-"""Investor-restriction policies. Config shapes:
-
-  - type: waiting_period
-    days: 60
-    applies_to: [institutional]  
-
-  - type: ownership_cap
-    max_units_absolute: 100
-    enforcement: hard | soft
-    soft_target_exceedance_fraction: 0.10   # only used if enforcement: soft
-    soft_window_months: 12                   # only used if enforcement: soft
-    applies_to: [institutional]
-
-  - type: geographic_restriction
-    restricted_tracts: [tract_001]
-    applies_to: [institutional]
-
-  - type: purchase_tax
-    rate: 0.05
-    applies_to: [institutional]
-
-  - type: vacancy_tax
-    annual_rate: 0.03
-    vacancy_threshold_days: 90
-    applies_to: [small_landlord, institutional]
-
-  - type: portfolio_tax
-    brackets:
-      - {min_units: 0,   max_units: 10,  rate: 0.0}
-      - {min_units: 10,  max_units: 50,  rate: 0.01}
-      - {min_units: 50,  max_units: 200, rate: 0.03}
-      - {min_units: 200, max_units: null, rate: 0.05}
-    applies_to: [institutional]
-"""
+"""Investor-restriction policies; see config/policy_scenarios/ for each policy's config."""
 from collections import deque
 
 # one model step is one calendar month; policy configs are written in days
@@ -66,9 +33,7 @@ def _policies_of_type(model, policy_type: str) -> list[dict]:
     return index.get(policy_type, ())
 
 
-# ---------------------------------------------------------------------------
 # waiting_period + geographic_restriction, checked during run_ownership_market
-# ---------------------------------------------------------------------------
 
 def has_unit_level_policies(model) -> bool:
     """True if any policy restricts which units an agent may bid on."""
@@ -110,9 +75,7 @@ def agent_policy_tag(agent):
     return _agent_tag(agent)
 
 
-# ---------------------------------------------------------------------------
 # ownership_cap
-# ---------------------------------------------------------------------------
 
 def _get_or_init_soft_cap_state(model, policy: dict) -> dict:
 
@@ -211,10 +174,8 @@ def apply_forced_divestiture(model):
                 model.list_for_sale(unit, seller=agent)
 
 
-# ---------------------------------------------------------------------------
 # taxes: vacancy and portfolio taxes are holding costs subtracted from EQ 9/12;
 # the purchase tax raises the cash outlay at acquisition
-# ---------------------------------------------------------------------------
 
 def _portfolio_tax_rate(brackets: list[dict], n_units: int) -> float:
     for bracket in brackets:

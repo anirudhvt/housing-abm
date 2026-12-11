@@ -1,4 +1,4 @@
-"""Calibrate EQ 17 (owner down payment) from atlanta_hmda_2019.csv, using FHA
+"""Calibrate EQ 17 (owner down payment) from data/raw/atlanta_hmda_2019.csv, using FHA
 vs. conventional loans as a proxy for first-time vs. repeat buyers (HMDA has no
 first-time-buyer flag). Prints fits only; update baseline_params.yaml by hand.
 """
@@ -16,7 +16,7 @@ FLOOR_BAND = 0.05  # matches the FHA floor's 3.5% minimum down payment, rounded 
 
 
 def main():
-    df = pd.read_csv("atlanta_hmda_2019.csv", low_memory=False)
+    df = pd.read_csv("data/raw/atlanta_hmda_2019.csv", low_memory=False)
     df = clean_hmda(df)
     df = add_derived_fields(df)
     df = df[(df["ltv_derived"] >= 40) & (df["ltv_derived"] <= 110)]

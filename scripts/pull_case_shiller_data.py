@@ -39,8 +39,9 @@ def main():
     df = compute_trailing_appreciation(hpi, args.alpha)
     df = df[df.index >= args.start]
 
-    df.to_csv("atlanta_case_shiller.csv", index_label="date")
-    print(f"Wrote {len(df)} monthly obs to atlanta_case_shiller.csv")
+    os.makedirs("data/raw/", exist_ok=True)
+    df.to_csv("data/raw/atlanta_case_shiller.csv", index_label="date")
+    print(f"Wrote {len(df)} monthly obs to data/raw/atlanta_case_shiller.csv")
     print(df[["hpi", "g"]].tail(12))
 
     print("\nMonthly g stats, full window:")
@@ -51,7 +52,7 @@ def main():
     )
     val = df[(df.index >= "2020-01-01") & (df.index <= "2023-12-31")]
     print(val["g"].describe())
-    val.to_csv("atlanta_case_shiller_2020_2023.csv", index_label="date")
+    val.to_csv("data/raw/atlanta_case_shiller_2020_2023.csv", index_label="date")
 
 
 if __name__ == "__main__":

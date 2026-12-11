@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
 from housing_abm.experiment import paired_summary  # noqa: E402
 
-# ── Config ──────────────────────────────────────────────────────────────────
+# Config
 
 # arm name in all_policies_raw.csv -> display label
 POLICY_ARMS = {
@@ -35,10 +35,10 @@ POLICY_FILES = {label: f"{arm}.csv" for arm, label in POLICY_ARMS.items()}
 
 # Colors: access restrictions vs financial penalties
 POLICY_COLORS = {
-    "Waiting Period":       "#2E75B6",   # blue  — access
+    "Waiting Period":       "#2E75B6",   # blue: access restrictions
     "Ownership Cap (Soft)": "#2E75B6",
     "Ownership Cap (Hard)": "#2E75B6",
-    "Purchase Tax":         "#C55A11",   # orange — financial
+    "Purchase Tax":         "#C55A11",   # orange: financial penalties
     "Vacancy Tax":          "#C55A11",
     "Portfolio Tax":        "#C55A11",
 }
@@ -51,7 +51,7 @@ METRICS = {
 }
 
 
-# ── Data loading ─────────────────────────────────────────────────────────────
+# Data loading
 
 def _summarise(policy_label, metric, baseline_values, policy_values):
     """One summary row, using the same paired estimator as the runners."""
@@ -85,7 +85,7 @@ def load_policy_results(results_dir: str) -> pd.DataFrame:
         for arm, policy_label in POLICY_ARMS.items():
             treated = df[df["arm"] == arm].set_index("seed")
             if treated.empty:
-                print(f"  WARNING: no rows for arm {arm} — skipping")
+                print(f"  WARNING: no rows for arm {arm} - skipping")
                 continue
             seeds = baseline.index.intersection(treated.index)
             for metric in METRICS:
@@ -104,7 +104,7 @@ def load_policy_results(results_dir: str) -> pd.DataFrame:
     for policy_label, filename in POLICY_FILES.items():
         path = os.path.join(results_dir, filename)
         if not os.path.exists(path):
-            print(f"  WARNING: {path} not found — skipping {policy_label}")
+            print(f"  WARNING: {path} not found - skipping {policy_label}")
             continue
         df = pd.read_csv(path)
         baseline = df[df["arm"] == "baseline"].set_index("seed")
@@ -125,7 +125,7 @@ def load_policy_results(results_dir: str) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-# ── Figure 4 — Bar chart ─────────────────────────────────────────────────────
+# Figure 4: Bar chart
 
 def make_figure4(summary: pd.DataFrame, output_dir: str):
     """Horizontal bar chart of homeownership rate diff per policy."""
@@ -206,7 +206,7 @@ def make_figure4(summary: pd.DataFrame, output_dir: str):
     plt.close()
 
 
-# ── Figure 5 — Trade-off scatter ─────────────────────────────────────────────
+# Figure 5: Trade-off scatter
 
 def make_figure5(summary: pd.DataFrame, output_dir: str):
     """Scatter: homeownership rate gain vs rental vacancy change."""
@@ -224,7 +224,7 @@ def make_figure5(summary: pd.DataFrame, output_dir: str):
     ax.scatter(x, y, s=120, c=colors, alpha=0.9, zorder=5, edgecolors="#333333",
                linewidths=0.6)
 
-    # Label each point — offset to avoid overlap
+    # Label each point - offset to avoid overlap
     offsets = {
         "Waiting Period":       ( 0.0008,  0.0010),
         "Ownership Cap (Soft)": ( 0.0008, -0.0015),
@@ -278,7 +278,7 @@ def make_figure5(summary: pd.DataFrame, output_dir: str):
     plt.close()
 
 
-# ── Figure 4b — Rental vacancy bar chart ────────────────────────────────────
+# Figure 4b: Rental vacancy bar chart
 
 def make_figure4b(summary: pd.DataFrame, output_dir: str):
     """Horizontal bar chart of rental vacancy rate diff per policy.
@@ -291,7 +291,7 @@ def make_figure4b(summary: pd.DataFrame, output_dir: str):
     colors = [POLICY_COLORS.get(p, "#888888") for p in rv["policy"]]
     y_pos  = np.arange(len(rv))
 
-    # Bars — use slightly different alpha to distinguish from Figure 4
+    # Bars - use slightly different alpha to distinguish from Figure 4
     ax.barh(y_pos, rv["mean_diff"], color=colors, alpha=0.75,
             height=0.6, zorder=3)
 
@@ -348,13 +348,13 @@ def make_figure4b(summary: pd.DataFrame, output_dir: str):
     plt.close()
 
 
-# ── Main ─────────────────────────────────────────────────────────────────────
+# Main
 
 def make_figure_ftb_share(summary: pd.DataFrame, output_dir: str):
     """Policy effect on the first-time-buyer share of purchases."""
     data = summary[summary["metric"] == "ftb_purchase_share"].copy()
     if data.empty:
-        print("  no ftb_purchase_share rows — skipping")
+        print("  no ftb_purchase_share rows - skipping")
         return
     data = data.sort_values("mean_diff").reset_index(drop=True)
 
@@ -435,7 +435,7 @@ def main():
     summary = load_policy_results(args.results)
 
     if summary.empty:
-        print("No results found — check that your policy comparison CSVs are in the results directory.")
+        print("No results found - check that your policy comparison CSVs are in the results directory.")
         return
 
     print(f"Loaded results for: {summary['policy'].unique().tolist()}")

@@ -1,5 +1,4 @@
-# Surcharge on investor acquisitions, entering the EQ 9 expected-yield
-# calculation as an annualised cost.
+# 5% surcharge on investor purchases, raising the cash needed in EQ 9.
 - type: purchase_tax
   rate: 0.05
   applies_to: [institutional]

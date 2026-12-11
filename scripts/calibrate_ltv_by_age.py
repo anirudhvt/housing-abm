@@ -2,7 +2,7 @@
 (an analogue of the reference model's decideLTV; the model itself uses flat caps).
 
 Usage:
-    python scripts/calibrate_ltv_by_age.py path/to/atlanta_hmda_2019.csv
+    python scripts/calibrate_ltv_by_age.py data/raw/atlanta_hmda_2019.csv
 """
 
 import sys
@@ -35,7 +35,7 @@ def fit_ols(y: np.ndarray, X: np.ndarray) -> tuple[np.ndarray, float]:
 
 def main():
     if len(sys.argv) != 2:
-        print("usage: calibrate_ltv_by_age.py <atlanta_hmda_2019.csv>", file=sys.stderr)
+        print("usage: calibrate_ltv_by_age.py <data/raw/atlanta_hmda_2019.csv>", file=sys.stderr)
         sys.exit(1)
 
     df = pd.read_csv(sys.argv[1], low_memory=False)

@@ -99,7 +99,7 @@ def main():
     raw = pd.DataFrame(rows)
     raw.to_csv(os.path.join(args.outdir, "all_policies_raw.csv"), index=False)
 
-    # ---- baseline ----
+    # baseline
     base = raw[raw.arm == "baseline"]
     print(f"--- BASELINE (n={len(seeds)} seeds, window means) ---")
     print(f"{'outcome':<34} {'mean':>9} {'sd across seeds':>17}")
@@ -108,7 +108,7 @@ def main():
         v = base[key].dropna()
         print(f"{label:<34} {v.mean():9.4f} {v.std():17.4f}")
 
-    # ---- effects ----
+    # effects
     summaries = {}
     for key, _ in OUTCOMES:
         b = base.set_index("seed")[key]
@@ -153,7 +153,7 @@ def main():
                 f"{s['p_holm']:8.4f} {s['arm_correlation']:+6.2f} {mde:8.4f} {star}"
             )
 
-    # ---- where the diverted purchases actually go ----
+    # where the diverted purchases actually go
     print("\n--- INCIDENCE: share of all purchases, by buyer class ---")
     print("Who buys the homes a policy stops institutional investors from buying.")
     print(f"\n  {'arm':<22}" + "".join(f"{lbl.split()[0][:12]:>14}" for _k, lbl in MECHANISM))

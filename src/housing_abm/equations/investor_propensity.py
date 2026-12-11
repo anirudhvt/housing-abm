@@ -1,6 +1,5 @@
 """Small-landlord selection weighted by income percentile, using the 2022 SCF
-curve for P(owns other residential real estate) (~3% bottom decile to ~60% top).
-See docs/methodology.md Section 11."""
+curve for P(owns other residential real estate) (~3% bottom decile to ~60% top)."""
 
 import numpy as np
 from scipy.stats import lognorm

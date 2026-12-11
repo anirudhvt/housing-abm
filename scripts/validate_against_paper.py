@@ -21,7 +21,7 @@ def _appreciation_target():
     model has no inflation. Nominal Case-Shiller is shown for context only."""
     note = "long-run real US house price growth (Shiller); model has no inflation"
     try:
-        cs = pd.read_csv("atlanta_case_shiller.csv")
+        cs = pd.read_csv("data/raw/atlanta_case_shiller.csv")
         note += (
             f". Nominal Atlanta ATXRSA 2015-2026 for context: "
             f"mean {cs['g'].mean():.3f}, median {cs['g'].median():.3f}"

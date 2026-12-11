@@ -1,11 +1,13 @@
 """Pull ACS 2019 5-year tract data (B25024, B25003, B19001, B25004) for the
-Atlanta metro and merge it into atlanta_master_tract_2019.csv."""
+Atlanta metro and merge it into data/raw/atlanta_master_tract_2019.csv."""
 
 import os
 
 import pandas as pd
 from census import Census
 from us import states
+
+os.makedirs("data/raw/", exist_ok=True)
 
 API_KEY = os.environ.get("CENSUS_API_KEY")
 
@@ -26,9 +28,7 @@ ATLANTA_COUNTIES = [
 ]
 
 
-# ============================================================
 # 1. Housing stock by structure type (B25024)
-# ============================================================
 
 housing_stock = []
 
@@ -72,12 +72,10 @@ df_stock.rename(
 )
 
 
-df_stock.to_csv("atlanta_housing_stock_2019.csv", index=False)
+df_stock.to_csv("data/raw/atlanta_housing_stock_2019.csv", index=False)
 
 
-# ============================================================
 # 2. Housing tenure (B25003)
-# ============================================================
 
 tenure = []
 
@@ -112,12 +110,10 @@ df_tenure.rename(
 df_tenure["owner_share"] = df_tenure["owner_occupied"] / df_tenure["total_occupied"]
 
 
-df_tenure.to_csv("atlanta_tenure_2019.csv", index=False)
+df_tenure.to_csv("data/raw/atlanta_tenure_2019.csv", index=False)
 
 
-# ============================================================
 # 3. Household income distribution (B19001)
-# ============================================================
 
 income = []
 
@@ -157,12 +153,10 @@ df_income.rename(
 )
 
 
-df_income.to_csv("atlanta_income_2019.csv", index=False)
+df_income.to_csv("data/raw/atlanta_income_2019.csv", index=False)
 
 
-# ============================================================
 # 4. Vacancy data (B25004)
-# ============================================================
 
 vacancy = []
 
@@ -194,17 +188,15 @@ df_vacancy.rename(
 )
 
 
-df_vacancy.to_csv("atlanta_vacancy_2019.csv", index=False)
+df_vacancy.to_csv("data/raw/atlanta_vacancy_2019.csv", index=False)
 
 
-# ============================================================
 # 5. Merge into ABM master file
-# ============================================================
 
-stock = pd.read_csv("atlanta_housing_stock_2019.csv")
-tenure = pd.read_csv("atlanta_tenure_2019.csv")
-income = pd.read_csv("atlanta_income_2019.csv")
-vacancy = pd.read_csv("atlanta_vacancy_2019.csv")
+stock = pd.read_csv("data/raw/atlanta_housing_stock_2019.csv")
+tenure = pd.read_csv("data/raw/atlanta_tenure_2019.csv")
+income = pd.read_csv("data/raw/atlanta_income_2019.csv")
+vacancy = pd.read_csv("data/raw/atlanta_vacancy_2019.csv")
 
 
 keys = ["state", "county", "tract"]
@@ -224,7 +216,7 @@ master = (
 master["GEOID"] = master["state"] + master["county"] + master["tract"]
 
 
-master.to_csv("atlanta_master_tract_2019.csv", index=False)
+master.to_csv("data/raw/atlanta_master_tract_2019.csv", index=False)
 
 
 print(f"Master file: {master.shape[0]} tracts, " f"{master.shape[1]} variables")

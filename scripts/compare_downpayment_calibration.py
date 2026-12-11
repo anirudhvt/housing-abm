@@ -1,5 +1,5 @@
 """Paired comparison of the current downpayment_eq17 config against the Fannie
-Mae fit (docs/methodology.md Section 10b). Each seed's spun-up model is forked
+Mae fit (scripts/calibrate_downpayment_eq17_fnma.py). Each seed's spun-up model is forked
 into two arms that differ only in downpayment_eq17.
 """
 

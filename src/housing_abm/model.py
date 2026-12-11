@@ -95,8 +95,8 @@ class AtlantaHousingModel(Model):
         calib_cfg = self.params.get("tract_calibration", {})
         sim_cfg = self.params.get("simulation", {})
         if sim_cfg.get("use_external_appreciation_data", False):
-            zhvi_path = calib_cfg.get("zhvi_csv_path", "atlanta_zillow_zhvi.csv")
-            zori_path = calib_cfg.get("zori_csv_path", "atlanta_zillow_zori.csv")
+            zhvi_path = calib_cfg.get("zhvi_csv_path", "data/raw/atlanta_zillow_zhvi.csv")
+            zori_path = calib_cfg.get("zori_csv_path", "data/raw/atlanta_zillow_zori.csv")
             try:
                 external_g_series = load_g_series(zhvi_path)
                 external_rent_growth_series = load_monthly_growth_series(zori_path)
@@ -283,9 +283,7 @@ class AtlantaHousingModel(Model):
         self._for_sale_set = set(self.for_sale_units)
         self.housing_units.update(self.for_sale_units)
 
-    # ------------------------------------------------------------------
     # per-step caches: values read once per agent but fixed within a step
-    # ------------------------------------------------------------------
 
     def _invalidate_step_caches(self):
         self._cache_incomes = None

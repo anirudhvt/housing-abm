@@ -3,6 +3,7 @@
 
 import argparse
 import io
+import os
 import sys
  
 import pandas as pd
@@ -118,7 +119,7 @@ def add_derived_fields(df: pd.DataFrame) -> pd.DataFrame:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--year", type=int, default=2019)
-    ap.add_argument("--out", default="atlanta_hmda_{year}.csv")
+    ap.add_argument("--out", default="data/raw/atlanta_hmda_{year}.csv")
     args = ap.parse_args()
  
     try:
@@ -164,6 +165,7 @@ def main():
 
 
     out_path = args.out.format(year=args.year)
+    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     df.to_csv(out_path, index=False)
     print(f"Wrote {len(df)} loans to {out_path}")
     print(
